@@ -1,0 +1,129 @@
+{
+  "layout": {
+    "title": {
+      "feed": "Лента",
+      "replies": "Ответы",
+      "thread": "Тред",
+      "profile": "Профиль",
+      "profileEdit": "Редактировать профиль",
+      "subscribtions": "Подписки"
+    }
+  },
+  "navigation": {
+    "all": "Все",
+    "replies": "Ответы",
+    "back": "Назад"
+  },
+  "auth": {
+    "signIn": {
+      "title": "Войти",
+      "emailPlaceholder": "Email",
+      "passwordPlaceholder": "Пароль",
+      "continue": "Продолжить"
+    },
+    "signUp": {
+      "title": "Зарегистрироваться",
+      "firstnamePlaceholder": "Имя",
+      "lastnamePlaceholder": "Фамилия",
+      "emailPlaceholder": "Email",
+      "passwordPlaceholder": "Пароль",
+      "confirmPasswordPlaceholder": "Подтвердить пароль",
+      "continue": "Продолжить"
+    }
+  },
+  "post": {
+    "replies": "{{num}} ответов",
+    "delete": "Удалить",
+    "translate": "Перевести",
+    "showOriginal": "Показать оригинал"
+  },
+  "time": {
+    "now": "сейчас",
+    "minutesAgo": "{{num}}мин",
+    "hoursAgo": "{{num}}ч",
+    "daysAgo": "{{num}}дн"
+  },
+  "feed": {
+    "placeholder": "Пока нет постов"
+  },
+  "replies": {
+    "placeholder": "Пока нет ответов",
+    "signInPlaceholder": "Чтобы оставлять комментарии и просматривать посты, на которые вы уже ответили, вам нужно войти в систему",
+    "comments": "Комментарии",
+    "delete": {
+      "confirm": {
+        "title": "Удалить ответ",
+        "message": "Вы уверены, что хотите удалить этот диалог?",
+        "cancel": "Отмена",
+        "delete": "Удалить"
+      }
+    }
+  },
+  "thread": {
+    "placeholder": "Пока нет комментариев",
+    "signInPlaceholder": "Войдите, чтобы оставить комментарий",
+    "input": {
+      "placeholder": "Ваш ответ...",
+      "review": {
+        "label": "Проверка:",
+        "on": "Вкл",
+        "off": "Выкл"
+      }
+    },
+    "hints": {
+      "hintsLabel": "Подсказки по грамматике:",
+      "suggestedLabel": "Предложенный вариант:"
+    }
+  },
+  "errors": {
+    "invalidEmailField": "Неверный формат электронной почты",
+    "requiredField": "Это поле обязательно для заполнения",
+    "formUnknownServer": "Ошибка сервера. Пожалуйста, попробуйте снова или свяжитесь с поддержкой",
+    "passwordsDontMatch": "Пароли не совпадают",
+    "maxStringLength": "Максимально допустимая длина — {{max}} символов"
+  },
+  "notes": {
+    "unableToUpdateEmail": "Вы не можете изменить электронную почту",
+    "passwordRequirementsNote": "Пароль должен содержать не менее шести символов"
+  },
+  "langSwitcher": {
+    "title": "Выбрать язык"
+  },
+  "profile": {
+    "menu": {
+      "edit": "Изменить",
+      "subscriptions": "Подписки"
+    },
+    "subscriptions": {
+      "title": "Выберите подходящий для вас план",
+      "description": "Снизьте или повысьте уровень в любое время",
+      "types": {
+        "free": "Бесплатный",
+        "basic": "Базовый",
+        "pro": "Pro",
+        "ultra": "Ultra"
+      },
+      "current": {
+        "title": "Текущий план"
+      },
+      "features": {
+        "messages": "{{num}} сообщений в месяц",
+        "dictation": "{{num}} минут диктовки",
+        "models": "{{num}} моделей ИИ"
+      },
+      "usage": {
+        "messages": "{{num}} / {{max}} сообщений использовано",
+        "dictation": "{{num}} / {{max}} минут диктовки использовано"
+      }
+    },
+    "signOut": {
+      "button": "Выйти",
+      "confirm": {
+        "title": "Выйти",
+        "message": "Вы уверены, что хотите выйти?",
+        "cancel": "Отмена",
+        "signOut": "Выйти"
+      }
+    }
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "layout": {
+    "title": {
+      "feed": "Feed",
+      "replies": "Replies",
+      "thread": "Thread",
+      "profile": "Profile",
+      "profileEdit": "Edit profile",
+      "subscribtions": "Subscribtions"
+    }
+  },
+  "navigation": {
+    "all": "All",
+    "replies": "Replies",
+    "back": "Back"
+  },
+  "auth": {
+    "signIn": {
+      "title": "Sign In",
+      "emailPlaceholder": "Email",
+      "passwordPlaceholder": "Password",
+      "continue": "Continue"
+    },
+    "signUp": {
+      "title": "Sign Up",
+      "firstnamePlaceholder": "Firstname",
+      "lastnamePlaceholder": "Lastname",
+      "emailPlaceholder": "Email",
+      "passwordPlaceholder": "Password",
+      "confirmPasswordPlaceholder": "Confirm password",
+      "continue": "Continue"
+    }
+  },
+  "post": {
+    "replies": "{{num}} replies",
+    "delete": "Delete",
+    "translate": "Translate",
+    "showOriginal": "Show original"
+  },
+  "time": {
+    "now": "now",
+    "minutesAgo": "{{num}}m",
+    "hoursAgo": "{{num}}h",
+    "daysAgo": "{{num}}d"
+  },
+  "feed": {
+    "placeholder": "There no posts yet"
+  },
+  "replies": {
+    "placeholder": "There no replies yet",
+    "signInPlaceholder": "To write comments and see the posts you've already reacted to, you need to log in",
+    "comments": "Comments",
+    "delete": {
+      "confirm": {
+        "title": "Delete reply",
+        "message": "Are you sure you want to delete this dialog?",
+        "cancel": "Cancel",
+        "delete": "Delete"
+      }
+    }
+  },
+  "thread": {
+    "placeholder": "There no comments yet",
+    "signInPlaceholder": "Sign in to leave a comment",
+    "input": {
+      "placeholder": "Your answer...",
+      "review": {
+        "label": "Review:",
+        "on": "On",
+        "off": "Off"
+      }
+    },
+    "hints": {
+      "hintsLabel": "Grammar hints:",
+      "suggestedLabel": "Suggested variant:"
+    }
+  },
+  "errors": {
+    "invalidEmailField": "Invalid email format",
+    "requiredField": "This field is required",
+    "formUnknownServer": "Server error. Please try again or contact support",
+    "passwordsDontMatch": "Passwords do not match",
+    "maxStringLength": "Maximum allowed length is {{max}} characters"
+  },
+  "notes": {
+    "unableToUpdateEmail": "You cannot edit the email",
+    "passwordRequirementsNote": "Password must be at least six characters long"
+  },
+  "langSwitcher": {
+    "title": "Select language"
+  },
+  "profile": {
+    "menu": {
+      "edit": "Edit",
+      "subscriptions": "Subscriptions"
+    },
+    "subscriptions": {
+      "title": "Choose the plan that's right for you",
+      "description": "Downgrade or Upgrade at Anytime",
+      "types": {
+        "free": "Free",
+        "basic": "Basic",
+        "pro": "Pro",
+        "ultra": "Ultra"
+      },
+      "current": {
+        "title": "Current plan"
+      },
+      "features": {
+        "messages": "{{num}} messages per month",
+        "dictation": "{{num}} minutes of dictation",
+        "models": "{{num}} AI models"
+      },
+      "usage": {
+        "messages": "{{num}} / {{max}} messages used",
+        "dictation": "{{num}} / {{max}} minutes of dictation used"
+      },
+      "price": {
+        "free": "Free",
+        "monthly": "{{num}} {{currency}}/month"
+      }
+    },
+    "signOut": {
+      "button": "Sign out",
+      "confirm": {
+        "title": "Sign out",
+        "message": "Are you sure want to sign out?",
+        "cancel": "Cancel",
+        "signOut": "Sign out"
+      }
+    }
+  }
+}

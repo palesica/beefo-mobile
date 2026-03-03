@@ -1,0 +1,1671 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Beefo Backend API",
+    "version": "1.0.0",
+    "description": "Документация API"
+  },
+  "paths": {
+    "/auth/me": {
+      "get": {
+        "summary": "Получить профиль текущего пользователя",
+        "description": "Возвращает информацию о текущем аутентифицированном пользователе",
+        "tags": [
+          "Authentication"
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Профиль пользователя успешно получен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/User"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Пользователь не аутентифицирован",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Пользователь не найден",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка сервера",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "summary": "Обновить профиль пользователя",
+        "description": "Обновляет имя, фамилию и/или аватар текущего пользователя. Принимает multipart/form-data.",
+        "tags": [
+          "Authentication"
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "firstname": {
+                    "type": "string",
+                    "description": "Новое имя пользователя"
+                  },
+                  "lastname": {
+                    "type": "string",
+                    "description": "Новая фамилия пользователя"
+                  },
+                  "avatar": {
+                    "type": "string",
+                    "format": "binary",
+                    "description": "Новый аватар пользователя (файл)"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Профиль пользователя успешно обновлён",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/User"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Ошибка валидации или отсутствует файл",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Пользователь не аутентифицирован",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Пользователь не найден",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка сервера",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/signin": {
+      "post": {
+        "summary": "Войти в систему",
+        "description": "Аутентификация пользователя по email и паролю",
+        "tags": [
+          "Authentication"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SignInRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Успешная аутентификация",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthResponse"
+                }
+              }
+            },
+            "headers": {
+              "Set-Cookie": {
+                "description": "JWT токен в httpOnly cookie",
+                "schema": {
+                  "type": "string",
+                  "example": "auth-token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...; HttpOnly; Secure; SameSite=Strict"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Неверные учетные данные",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка сервера",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/signup": {
+      "post": {
+        "summary": "Зарегистрироваться",
+        "description": "Создание нового аккаунта пользователя",
+        "tags": [
+          "Authentication"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SignUpRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Пользователь успешно зарегистрирован",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthResponse"
+                }
+              }
+            },
+            "headers": {
+              "Set-Cookie": {
+                "description": "JWT токен в httpOnly cookie",
+                "schema": {
+                  "type": "string",
+                  "example": "auth-token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...; HttpOnly; Secure; SameSite=Strict"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Пользователь с таким email уже существует",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка сервера",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/signout": {
+      "get": {
+        "summary": "Выйти из системы",
+        "description": "Выход пользователя из системы с очисткой аутентификационного cookie",
+        "tags": [
+          "Authentication"
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный выход из системы",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "example": "Successfully signed out"
+                    }
+                  }
+                }
+              }
+            },
+            "headers": {
+              "Set-Cookie": {
+                "description": "Очистка JWT токена",
+                "schema": {
+                  "type": "string",
+                  "example": "auth-token=; HttpOnly; Secure; SameSite=Strict; Expires=Thu, 01 Jan 1970 00:00:00 GMT"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/posts": {
+      "get": {
+        "summary": "Получить список постов",
+        "description": "Возвращает пагинированный список всех постов, отсортированных по дате создания",
+        "tags": [
+          "Posts"
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "type": "integer",
+              "default": 1
+            },
+            "description": "Номер страницы"
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "type": "integer",
+              "default": 10
+            },
+            "description": "Количество постов на странице"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Список постов успешно получен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostsResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка сервера",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Создать новый пост",
+        "description": "Создает новый пост с указанным содержимым и типом",
+        "tags": [
+          "Posts"
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreatePostRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Пост успешно создан",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/Post"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Неверные данные запроса",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка сервера",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/posts/{postId}/comments": {
+      "get": {
+        "summary": "Получить комментарии к посту",
+        "description": "Возвращает пагинированный список комментариев для указанного поста",
+        "tags": [
+          "Comments"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "postId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "ID поста"
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "type": "integer",
+              "default": 1
+            },
+            "description": "Номер страницы"
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "type": "integer",
+              "default": 10
+            },
+            "description": "Количество комментариев на странице"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Комментарии успешно получены",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommentsResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Пост не найден",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка сервера",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Создать комментарий к посту",
+        "description": "Создает новый комментарий к указанному посту",
+        "tags": [
+          "Comments"
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "postId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "ID поста"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateCommentRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Комментарий успешно создан",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/Comment"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Неверные данные запроса",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Пост не найден",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка сервера",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/posts/{postId}/comments/generate": {
+      "get": {
+        "summary": "Сгенерировать комментарий от имени автора",
+        "description": "Генерирует комментарий от имени автора поста с помощью ИИ",
+        "tags": [
+          "Comments"
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "postId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "ID поста"
+          },
+          {
+            "in": "query",
+            "name": "lang",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "en-US",
+                "es",
+                "ru-RU"
+              ],
+              "default": "en-US"
+            },
+            "description": "Язык для генерации комментария"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Комментарий успешно сгенерирован",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GeneratedCommentResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Пост или автор не найден",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка сервера",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/posts/{commentId}/translate/{language}": {
+      "get": {
+        "summary": "Перевести комментарий",
+        "description": "Переводит указанный комментарий на указанный язык",
+        "tags": [
+          "Comments"
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "commentId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "ID комментария"
+          },
+          {
+            "in": "path",
+            "name": "language",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "en-US",
+                "es",
+                "ru-RU"
+              ]
+            },
+            "description": "Язык для перевода"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Комментарий успешно переведен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TranslationResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Комментарий не найден",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка сервера",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/posts/{commentId}/check": {
+      "get": {
+        "summary": "Проверить правильность комментария",
+        "description": "Проверяет грамматическую и стилистическую правильность комментария",
+        "tags": [
+          "Comments"
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "commentId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "ID комментария"
+          },
+          {
+            "in": "query",
+            "name": "lang",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "en-US",
+                "es",
+                "ru-RU"
+              ],
+              "default": "en-US"
+            },
+            "description": "Язык комментария для проверки"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Проверка комментария завершена",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommentCheckResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Комментарий не найден",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка сервера",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/subscriptions/current": {
+      "get": {
+        "summary": "Получить текущую подписку пользователя",
+        "description": "Возвращает активную подписку текущего пользователя",
+        "tags": [
+          "Subscriptions"
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Текущая подписка успешно получена",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserSubscription"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Пользователь не аутентифицирован",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Активная подписка не найдена",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "example": "No active subscription found"
+                    },
+                    "subscription": {
+                      "type": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка сервера",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/subscriptions/plans": {
+      "get": {
+        "summary": "Получить все планы подписок",
+        "description": "Возвращает список всех доступных планов подписок",
+        "tags": [
+          "Subscription Plans"
+        ],
+        "responses": {
+          "200": {
+            "description": "Список планов подписок успешно получен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/SubscriptionPlan"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка сервера",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Создать новый план подписки",
+        "description": "Создает новый план подписки с указанными параметрами",
+        "tags": [
+          "Subscription Plans"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateSubscriptionPlanRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "План подписки успешно создан",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SubscriptionPlan"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Неверные данные запроса",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка сервера",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/subscriptions/plans/{id}": {
+      "put": {
+        "summary": "Обновить план подписки",
+        "description": "Обновляет существующий план подписки по ID",
+        "tags": [
+          "Subscription Plans"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "ID плана подписки"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateSubscriptionPlanRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "План подписки успешно обновлен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SubscriptionPlan"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Неверные данные запроса",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "План подписки не найден",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Внутренняя ошибка сервера",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Удалить план подписки",
+        "description": "Удаляет план подписки по ID",
+        "tags": [
+          "Subscription Plans"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "ID плана подписки"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "План подписки успешно удален"
+          },
+          "500": {
+            "description": "Внутренняя ошибка сервера",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "User": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Уникальный идентификатор пользователя"
+          },
+          "firstname": {
+            "type": "string",
+            "description": "Имя пользователя"
+          },
+          "lastname": {
+            "type": "string",
+            "description": "Фамилия пользователя"
+          },
+          "email": {
+            "type": "string",
+            "format": "email",
+            "description": "Email пользователя"
+          },
+          "avatarUrl": {
+            "type": "string",
+            "description": "URL аватара пользователя"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Дата создания аккаунта"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Дата последнего обновления"
+          }
+        },
+        "required": [
+          "id",
+          "firstname",
+          "lastname",
+          "email",
+          "avatarUrl"
+        ]
+      },
+      "SignInRequest": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email",
+            "description": "Email пользователя"
+          },
+          "password": {
+            "type": "string",
+            "description": "Пароль пользователя"
+          }
+        },
+        "required": [
+          "email",
+          "password"
+        ]
+      },
+      "SignUpRequest": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email",
+            "description": "Email пользователя"
+          },
+          "password": {
+            "type": "string",
+            "description": "Пароль пользователя"
+          },
+          "firstname": {
+            "type": "string",
+            "description": "Имя пользователя"
+          },
+          "lastname": {
+            "type": "string",
+            "description": "Фамилия пользователя"
+          },
+          "avatarUrl": {
+            "type": "string",
+            "description": "URL аватара пользователя (опционально)"
+          }
+        },
+        "required": [
+          "email",
+          "password",
+          "firstname",
+          "lastname"
+        ]
+      },
+      "AuthResponse": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string",
+            "description": "Сообщение об успешной операции"
+          },
+          "user": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "ID пользователя"
+              }
+            }
+          }
+        }
+      },
+      "ErrorResponse": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "description": "Описание ошибки"
+          },
+          "success": {
+            "type": "boolean",
+            "description": "Статус операции"
+          },
+          "details": {
+            "type": "object",
+            "description": "Детали ошибки"
+          }
+        }
+      },
+      "Post": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Уникальный идентификатор поста"
+          },
+          "authorId": {
+            "type": "string",
+            "description": "ID автора поста"
+          },
+          "content": {
+            "type": "string",
+            "description": "Содержание поста"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "provocative",
+              "question",
+              "statement"
+            ],
+            "description": "Тип поста"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Дата создания поста"
+          },
+          "i18n": {
+            "type": "object",
+            "description": "Переводы поста на разные языки"
+          }
+        },
+        "required": [
+          "id",
+          "authorId",
+          "content",
+          "type",
+          "createdAt"
+        ]
+      },
+      "Comment": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Уникальный идентификатор комментария"
+          },
+          "authorId": {
+            "type": "string",
+            "description": "ID автора комментария"
+          },
+          "postId": {
+            "type": "string",
+            "description": "ID поста, к которому относится комментарий"
+          },
+          "content": {
+            "type": "string",
+            "description": "Содержание комментария"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Дата создания комментария"
+          }
+        },
+        "required": [
+          "id",
+          "authorId",
+          "postId",
+          "content",
+          "createdAt"
+        ]
+      },
+      "CreatePostRequest": {
+        "type": "object",
+        "properties": {
+          "content": {
+            "type": "string",
+            "description": "Содержание поста"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "provocative",
+              "question",
+              "statement"
+            ],
+            "description": "Тип поста"
+          },
+          "authorId": {
+            "type": "string",
+            "description": "ID автора поста"
+          }
+        },
+        "required": [
+          "content",
+          "type"
+        ]
+      },
+      "CreateCommentRequest": {
+        "type": "object",
+        "properties": {
+          "content": {
+            "type": "string",
+            "description": "Содержание комментария"
+          }
+        },
+        "required": [
+          "content"
+        ]
+      },
+      "PaginationInfo": {
+        "type": "object",
+        "properties": {
+          "page": {
+            "type": "integer",
+            "description": "Номер текущей страницы"
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Количество элементов на странице"
+          },
+          "total": {
+            "type": "integer",
+            "description": "Общее количество элементов"
+          },
+          "pages": {
+            "type": "integer",
+            "description": "Общее количество страниц"
+          }
+        }
+      },
+      "PostsResponse": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "description": "Статус операции"
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "posts": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/Post"
+                }
+              },
+              "pagination": {
+                "$ref": "#/components/schemas/PaginationInfo"
+              }
+            }
+          }
+        }
+      },
+      "CommentsResponse": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "description": "Статус операции"
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "comments": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/Comment"
+                }
+              },
+              "pagination": {
+                "$ref": "#/components/schemas/PaginationInfo"
+              }
+            }
+          }
+        }
+      },
+      "GeneratedCommentResponse": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "description": "Статус операции"
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "generatedComment": {
+                "type": "string",
+                "description": "Сгенерированный комментарий"
+              }
+            }
+          }
+        }
+      },
+      "TranslationResponse": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "description": "Статус операции"
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "originalText": {
+                "type": "string",
+                "description": "Оригинальный текст"
+              },
+              "translatedText": {
+                "type": "string",
+                "description": "Переведенный текст"
+              }
+            }
+          }
+        }
+      },
+      "CommentCheckResponse": {
+        "type": "object",
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "description": "Статус операции"
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "isCorrect": {
+                "type": "boolean",
+                "description": "Правильность комментария"
+              },
+              "explanation": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Объяснения ошибок"
+              },
+              "suggestedVersion": {
+                "type": "string",
+                "description": "Предлагаемая исправленная версия"
+              }
+            }
+          }
+        }
+      },
+      "UserSubscription": {
+        "type": "object",
+        "properties": {
+          "_id": {
+            "type": "string",
+            "description": "Уникальный идентификатор подписки пользователя"
+          },
+          "userId": {
+            "type": "string",
+            "description": "ID пользователя"
+          },
+          "subscriptionPlan": {
+            "$ref": "#/components/schemas/SubscriptionPlan"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "active",
+              "canceled",
+              "expired",
+              "trialing"
+            ],
+            "description": "Статус подписки"
+          },
+          "validFrom": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Дата начала действия подписки"
+          },
+          "validUntil": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Дата окончания действия подписки"
+          },
+          "messagesUsed": {
+            "type": "number",
+            "description": "Количество использованных сообщений"
+          },
+          "dictationMinutesUsed": {
+            "type": "number",
+            "description": "Количество использованных минут диктовки"
+          },
+          "stripeSubscriptionId": {
+            "type": "string",
+            "description": "ID подписки в Stripe"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Дата создания подписки"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Дата последнего обновления подписки"
+          }
+        }
+      },
+      "SubscriptionPlan": {
+        "type": "object",
+        "properties": {
+          "_id": {
+            "type": "string",
+            "description": "Уникальный идентификатор плана подписки"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "free",
+              "basic",
+              "pro",
+              "ultra"
+            ],
+            "description": "Тип плана подписки"
+          },
+          "priceMonthly": {
+            "type": "number",
+            "description": "Ежемесячная стоимость плана"
+          },
+          "features": {
+            "type": "object",
+            "properties": {
+              "maxMessages": {
+                "type": "number",
+                "description": "Максимальное количество сообщений"
+              },
+              "maxDictationMinutes": {
+                "type": "number",
+                "description": "Максимальное количество минут диктовки"
+              },
+              "modelsAllowed": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "gpt-3.5",
+                    "gpt-4",
+                    "haiku",
+                    "sonnet",
+                    "mixtral",
+                    "opus",
+                    "gpt-4-turbo"
+                  ]
+                },
+                "description": "Разрешенные AI модели"
+              }
+            }
+          },
+          "isActive": {
+            "type": "boolean",
+            "description": "Активен ли план"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Дата создания плана"
+          }
+        },
+        "required": [
+          "type",
+          "priceMonthly",
+          "features"
+        ]
+      },
+      "CreateSubscriptionPlanRequest": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "free",
+              "basic",
+              "pro",
+              "ultra"
+            ],
+            "description": "Тип плана подписки"
+          },
+          "priceMonthly": {
+            "type": "number",
+            "description": "Ежемесячная стоимость плана"
+          },
+          "features": {
+            "type": "object",
+            "properties": {
+              "maxMessages": {
+                "type": "number",
+                "description": "Максимальное количество сообщений"
+              },
+              "maxDictationMinutes": {
+                "type": "number",
+                "description": "Максимальное количество минут диктовки"
+              },
+              "modelsAllowed": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "gpt-3.5",
+                    "gpt-4",
+                    "haiku",
+                    "sonnet",
+                    "mixtral",
+                    "opus",
+                    "gpt-4-turbo"
+                  ]
+                },
+                "description": "Разрешенные AI модели"
+              }
+            }
+          },
+          "isActive": {
+            "type": "boolean",
+            "description": "Активен ли план"
+          }
+        },
+        "required": [
+          "type",
+          "priceMonthly",
+          "features"
+        ]
+      },
+      "UpdateSubscriptionPlanRequest": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "free",
+              "basic",
+              "pro",
+              "ultra"
+            ],
+            "description": "Тип плана подписки"
+          },
+          "priceMonthly": {
+            "type": "number",
+            "description": "Ежемесячная стоимость плана"
+          },
+          "features": {
+            "type": "object",
+            "properties": {
+              "maxMessages": {
+                "type": "number",
+                "description": "Максимальное количество сообщений"
+              },
+              "maxDictationMinutes": {
+                "type": "number",
+                "description": "Максимальное количество минут диктовки"
+              },
+              "modelsAllowed": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "gpt-3.5",
+                    "gpt-4",
+                    "haiku",
+                    "sonnet",
+                    "mixtral",
+                    "opus",
+                    "gpt-4-turbo"
+                  ]
+                },
+                "description": "Разрешенные AI модели"
+              }
+            }
+          },
+          "isActive": {
+            "type": "boolean",
+            "description": "Активен ли план"
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "cookieAuth": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "auth-token",
+        "description": "JWT токен аутентификации в cookie"
+      }
+    }
+  },
+  "tags": []
+}

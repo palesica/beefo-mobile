@@ -1,0 +1,129 @@
+{
+  "layout": {
+    "title": {
+      "feed": "Inicio",
+      "replies": "Respuestas",
+      "thread": "Tema",
+      "profile": "Perfil",
+      "profileEdit": "Editar perfil",
+      "subscribtions": "Suscripciones"
+    }
+  },
+  "navigation": {
+    "all": "Todo",
+    "replies": "Respuestas",
+    "back": "Atrás"
+  },
+  "auth": {
+    "signIn": {
+      "title": "Iniciar sesión",
+      "emailPlaceholder": "Email",
+      "passwordPlaceholder": "Contraseña",
+      "continue": "Continuar"
+    },
+    "signUp": {
+      "title": "Registrarse",
+      "firstnamePlaceholder": "Nombre",
+      "lastnamePlaceholder": "Apellido",
+      "emailPlaceholder": "Email",
+      "passwordPlaceholder": "Contraseña",
+      "confirmPasswordPlaceholder": "Confirmar contraseña",
+      "continue": "Continuar"
+    }
+  },
+  "post": {
+    "replies": "{{num}} respuestas",
+    "delete": "Eliminar",
+    "translate": "Traducir",
+    "showOriginal": "Mostrar original"
+  },
+  "time": {
+    "now": "ahora",
+    "minutesAgo": "{{num}}m",
+    "hoursAgo": "{{num}}h",
+    "daysAgo": "{{num}}d"
+  },
+  "feed": {
+    "placeholder": "Todavía no hay publicaciones"
+  },
+  "replies": {
+    "placeholder": "Todavía no hay respuestas",
+    "signInPlaceholder": "Para escribir comentarios y ver las publicaciones en las que has reaccionado, necesitas iniciar sesión",
+    "comments": "Comentarios",
+    "delete": {
+      "confirm": {
+        "title": "Eliminar respuesta",
+        "message": "¿Estás seguro de querer eliminar este diálogo?",
+        "cancel": "Cancelar",
+        "delete": "Eliminar"
+      }
+    }
+  },
+  "thread": {
+    "placeholder": "Todavía no hay comentarios",
+    "signInPlaceholder": "Inicia sesión para dejar un comentario",
+    "input": {
+      "placeholder": "Tu respuesta...",
+      "review": {
+        "label": "Revisión:",
+        "on": "Activado",
+        "off": "Desactivado"
+      }
+    },
+    "hints": {
+      "hintsLabel": "Sugerencias gramaticales:",
+      "suggestedLabel": "Variante sugerida:"
+    }
+  },
+  "errors": {
+    "invalidEmailField": "Formato de correo electrónico no válido",
+    "requiredField": "Este campo es obligatorio",
+    "formUnknownServer": "Error del servidor. Inténtalo de nuevo o contacta con soporte",
+    "passwordsDontMatch": "Las contraseñas no coinciden",
+    "maxStringLength": "La longitud máxima permitida es de {{max}} caracteres"
+  },
+  "notes": {
+    "unableToUpdateEmail": "No puedes editar el correo electrónico",
+    "passwordRequirementsNote": "La contraseña debe tener al menos seis caracteres"
+  },
+  "langSwitcher": {
+    "title": "Seleccionar idioma"
+  },
+  "profile": {
+    "menu": {
+      "edit": "Editar",
+      "subscriptions": "Suscripciones"
+    },
+    "subscriptions": {
+      "title": "Elige el plan que te conviene",
+      "description": "Baja o sube en cualquier momento",
+      "types": {
+        "free": "Gratis",
+        "basic": "Básico",
+        "pro": "Pro",
+        "ultra": "Ultra"
+      },
+      "current": {
+        "title": "Plan actual"
+      },
+      "features": {
+        "messages": "{{num}} mensajes por mes",
+        "dictation": "{{num}} minutos de dictado",
+        "models": "{{num}} modelos de IA"
+      },
+      "usage": {
+        "messages": "{{num}} / {{max}} mensajes usados",
+        "dictation": "{{num}} / {{max}} minutos de dictado usados"
+      }
+    },
+    "signOut": {
+      "button": "Cerrar sesión",
+      "confirm": {
+        "title": "Cerrar sesión",
+        "message": "¿Estás seguro de querer cerrar sesión?",
+        "cancel": "Cancelar",
+        "signOut": "Cerrar sesión"
+      }
+    }
+  }
+}

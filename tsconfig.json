@@ -1,0 +1,23 @@
+{
+  "extends": "expo/tsconfig.base",
+  "compilerOptions": {
+    "strict": true,
+    "baseUrl": ".",
+    "paths": {
+      "screens": ["src/screens/index"],
+      "context": ["src/context/index"],
+      "store": ["src/store/index"],
+      "hooks": ["src/hooks/index"],
+      "components": ["src/components/index"],
+      "navigation": ["src/navigation/index"],
+      "utils": ["src/utils/index"],
+      "types": ["src/types/index"],
+      "const": ["src/const/index"]
+    }
+  },
+  "include": [
+    "src",
+    "App.tsx",
+    "nativewind-env.d.ts"
+  ]
+}
