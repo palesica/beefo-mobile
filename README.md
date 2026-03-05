@@ -1,8 +1,8 @@
-# beefo mobile
+#  Beefo 🗣️
 
 Mobile app for practicing English through conflict-driven conversations. Argue with AI personas, sharpen your language skills, and stay engaged.
 
-## App Specifics
+## 📱 App Specifics
 
 - Language practice through a feed of posts and threaded discussions.
 - Comments can be translated and grammar-checked before sending.
@@ -10,7 +10,7 @@ Mobile app for practicing English through conflict-driven conversations. Argue w
 - Built-in subscriptions via Stripe.
 - Multi-language UI (`en`, `ru`, `es`) with runtime language switching.
 
-## Development Highlights
+## 🛠️ Development Highlights
 
 - **Expo + React Native**: shared iOS/Android codebase with fast development workflows.
 - **MobX state layer**: service-oriented architecture (`AuthService`, `PostsService`, `SubscriptionsService`, `StripeService`) with predictable observable loading/data states.
@@ -19,7 +19,7 @@ Mobile app for practicing English through conflict-driven conversations. Argue w
 - **Env-based config + EAS profiles**: clear separation of `development/preview/production` with safer domain/key configuration.
 - **Safe production logging**: detailed client logs are restricted to dev mode to reduce leak risks.
 
-## Tech Stack
+## ⚙️ Tech Stack
 
 - React Native 0.79 + Expo SDK 53
 - TypeScript
@@ -30,15 +30,15 @@ Mobile app for practicing English through conflict-driven conversations. Argue w
 - i18next / react-i18next
 - Stripe React Native SDK
 
-## Run the Project
+## 🚀 Run the Project
 
-### 1) Install dependencies
+### 1) 📦 Install dependencies
 
 ```bash
 npm install
 ```
 
-### 2) Prepare environment variables
+### 2) 🔐 Prepare environment variables
 
 Copy the example file:
 
@@ -48,7 +48,7 @@ cp .env.example .env
 
 Fill in values in `.env`.
 
-### 3) Start the app
+### 3) ▶️ Start the app
 
 ```bash
 npm run start
@@ -61,7 +61,7 @@ npm run ios
 npm run android
 ```
 
-## Environment Variables
+## 🔧 Environment Variables
 
 This project uses public Expo variables (`EXPO_PUBLIC_*`) available in the client app:
 
@@ -74,9 +74,10 @@ Notes:
 - Use only an `https` domain for `production`.
 - Do not store private keys or server secrets in client `.env`.
 
-## Contact Me for Collaboration
+## 🤝 Contact Me for Collaboration
 
 If you want to discuss collaboration, integration, or outsourcing, feel free to contact me:
 
 - Email: `palesika.me@gmail.com`
 - LinkedIn: [linkedin.com/in/borschesika](https://www.linkedin.com/in/borschesika/)
+
